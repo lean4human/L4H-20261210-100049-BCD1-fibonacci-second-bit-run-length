@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100049-BCD1-fibonacci-second-bit-run-length",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each Fibonacci number $F_n>1$, let $b_n$ be the digit immediately to the right of its leading digit in binary. Prove that for every natural number $n\\ge 3$, the three consecutive entries $b_n,b_{n+1},b_{n+2}$ are never all equal.\n\n$$\n\\neg\\bigl(b_n=b_{n+1}\\ \\land\\ b_{n+1}=b_{n+2}\\bigr).\n$$",
+          "title": "Cicuttin’s conjecture on runs of the second binary digit of Fibonacci numbers (OEIS A272170)",
+          "value": "The conjecture gives a uniform bound of two on the length of a run of either digit in OEIS A272170."
+        },
+        "zh": {
+          "statement": "对每个大于 $1$ 的斐波那契数 $F_n$，设 $b_n$ 为其二进制展开从左数第二位的数字。证明对每个满足 $n\\ge 3$ 的自然数，连续三项 $b_n,b_{n+1},b_{n+2}$ 不会全相等。\n\n$$\n\\neg\\bigl(b_n=b_{n+1}\\ \\land\\ b_{n+1}=b_{n+2}\\bigr).\n$$",
+          "title": "Cicuttin 关于斐波那契数二进制次高位连续重复的猜想（OEIS A272170）",
+          "value": "这条猜想给出 OEIS A272170 中数字 0 或 1 连续出现的统一上界，即最多两项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andres Cicuttin"
+        ],
+        "locator": "A272170, revision 34 (8 December 2025), COMMENTS, first sentence. OFFSET, FORMULA and EXAMPLE specify the digit and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Andres Cicuttin proposed the conjecture in OEIS A272170. TrureTuring supplies a Lean proof for every natural index from 3 onward in D5.S3.Arith.FibonacciSecondBitRunLength.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "72cd32c1dee2908cbd8e792db6658f5358ccdd55",
+        "sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901"
+      },
+      "state": "preparing",
+      "target_digest": "551910828a647f4c8335d4e470ba25b7689d3703b7e9980225322b804420f324"
+    }
+  }
 }
