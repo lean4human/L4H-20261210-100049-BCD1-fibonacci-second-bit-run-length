@@ -24,6 +24,30 @@
           "value": "这条猜想给出 OEIS A272170 中数字 0 或 1 连续出现的统一上界，即最多两项。"
         }
       },
+      "review": {
+        "boundary_cases": "F_0, F_1 and F_2 are 0, 1 and 1, respectively. The first eligible window starts at n=3 and the source example gives its digits as 0, 1 and 0.",
+        "correspondence": {
+          "conclusion": "The conjunction asserts equality of the first and second digits and equality of the second and third digits. Its negation says the triple is never constant, which is equivalent to runs of either digit having length at most two.",
+          "correspondence": "The bilingual text and frozen README all use the same three consecutive indices n, n+1 and n+2. Target.lean takes the corresponding Nat.fib values and negates the same two adjacent equalities.",
+          "definitions": "Nat.fib is the zero-indexed Fibonacci sequence in the linked A000045 definition. For m at least two, dividing by two to the power Nat.size m minus two gives the two leading bits as 2 or 3, and taking the remainder modulo two reads the second bit.",
+          "hypotheses": "The argument n ranges over natural numbers with 3 ≤ n, which gives the exact index set of the Fibonacci numbers exceeding one. Both subsequent indices also satisfy that bound.",
+          "reviewer": "site-review-jt6D0lD8bqVrNTSrrD1xDefoxFL6zkReyX8tG-vBUZQ",
+          "scope": "The conjecture covers all eligible indices in the Fibonacci sequence. The reported check through n=10^5 is historical evidence. The descriptive comments on quasiperiodicity and the spectrum supply no specified mathematical predicates.",
+          "source_statement": "OEIS A272170 COMMENTS, first sentence, conjectures that a run of either binary digit has length at most two. The entry identifies the sequence and its starting index in its title, OFFSET, FORMULA and EXAMPLE."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and Mathlib.Data.Nat.Size. The frozen upstream theorem is referenced by the separate Lean solution and the target uses only Mathlib definitions.",
+        "domains": "The indices, Fibonacci values and computed digit are natural numbers. At each eligible index the digit function takes one of the two binary values 0 or 1.",
+        "evidence": {
+          "audit_sha256": "407cb37c2dc4d844af1b60dd90e87c9ffa3901883ac37c2c7119ce035f1671ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28796dca13fe84f2554e6ec9f5c28bf31cbd0e30ecbfcdc4c5336d21e4538c63"
+        },
+        "nonvacuity": "The index n=3 meets the lower bound, and every larger natural index does as well. Each window then contains three Fibonacci numbers with at least two binary digits.",
+        "preparer": "site-publication-72cd32c1dee2908cbd8e792db6658f5358ccdd55",
+        "reviewer": "site-review-jt6D0lD8bqVrNTSrrD1xDefoxFL6zkReyX8tG-vBUZQ",
+        "source_sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901",
+        "target_digest": "551910828a647f4c8335d4e470ba25b7689d3703b7e9980225322b804420f324"
+      },
       "source": {
         "authors": [
           "Andres Cicuttin"
@@ -34,7 +58,7 @@
         "revision": "72cd32c1dee2908cbd8e792db6658f5358ccdd55",
         "sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "551910828a647f4c8335d4e470ba25b7689d3703b7e9980225322b804420f324"
     }
   }

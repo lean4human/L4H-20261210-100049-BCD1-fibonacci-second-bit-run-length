@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admissible value is F_3 = 2, with bit length two and divisor one. The Lean expression gives 2 modulo 2 = 0, as in the OEIS example.",
+      "clause": "second-binary-digit",
+      "conclusion": "The Lean value is 0 when the leading pair in base two is 10 and 1 when it is 11. This gives the digit immediately after the leading 1, as required.",
+      "definitions": "For a k-bit natural number m, k = Nat.size m = ceiling(log_2(m+1)). With k at least two, the integer quotient by 2^(k−2) is 2 plus the second bit, so the source quotient minus two equals the Lean remainder modulo two.",
+      "dependencies": "Mathlib supplies Nat.size for bit length and Nat.fib for the sequence values. Natural-number division, exponentiation and remainder implement the digit in the frozen definition.",
+      "hypotheses": "The source takes m = F_n greater than one. The bound n ≥ 3 guarantees m ≥ 2 at each of the three calls to fibonacciSecondBitRunLengthDigit.",
+      "nonvacuity": "The source examples F_3 = 2 and F_4 = 3 give the two possible digit values, 0 and 1, using the same divisor one.",
+      "quantifiers": "The README defines b_n for every Fibonacci number exceeding one. Lean applies the same natural-number function at all three indices in each eligible window.",
+      "scope_and_credit": "The digit is the object defined in the title and FORMULA of Cicuttin’s OEIS entry. The fixed TrureTuring declaration secondBit uses this same arithmetic expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence gives F_2 = 1 and F_3 = 2. The OEIS EXAMPLE labels 2 with index 3, followed by 3 at index 4 and 5 at index 5.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "Nat.fib at n, n+1 and n+2 denotes the same three Fibonacci values used to define the consecutive entries in the source.",
+      "definitions": "The linked A000045 gives F_0 = 0 and F_1 = 1 with F_{n+2} = F_{n+1} + F_n. Nat.fib uses those starting values and the same recurrence.",
+      "dependencies": "Nat.fib comes from Mathlib.Data.Nat.Fib.Basic. The source identifies the same indexing in the A000045 links within FORMULA and EXAMPLE.",
+      "hypotheses": "The recurrence applies at every natural n, as the README states. The OEIS digit sequence uses the part of this sequence starting with F_3 = 2.",
+      "nonvacuity": "The initial values and recurrence define the sequence for all natural indices and supply the explicit first eligible window 2, 3 and 5.",
+      "quantifiers": "The Fibonacci recurrence determines F_n at every natural index, and the only sequence queried in each Lean window is Nat.fib.",
+      "scope_and_credit": "A000045 supplies the Fibonacci convention referenced by A272170. Cicuttin is credited specifically for the conjecture on the digit runs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint n=3 is included by the weak inequality. For n=0, 1 and 2 the Fibonacci values are at most one, outside the source digit sequence.",
+      "clause": "universal-index-bound",
+      "conclusion": "The same exclusion of equal triples is required in the window starting at each eligible index, including the first one.",
+      "definitions": "The index n denotes the Fibonacci index also used by the OEIS entry, whose OFFSET begins at 3 and whose formula references A000045(n).",
+      "dependencies": "Lean uses the natural-number order and successor arithmetic. The cited A000045 indexing and A272170 OFFSET justify the lower endpoint.",
+      "hypotheses": "The antecedent 3 ≤ n implements the starting index from OFFSET. There is no additional assumption on the bit values, and the source reports its finite check parenthetically.",
+      "nonvacuity": "The guard holds at n=3 and at every successor of an eligible index, giving infinitely many indices within the conjecture’s domain.",
+      "quantifiers": "The README says every natural number n ≥ 3, and the Lean binder ∀ n : ℕ quantifies over all such indices through the implication with 3 ≤ n.",
+      "scope_and_credit": "The universal scope follows from Cicuttin’s unrestricted run statement. The reported finite test up to 10^5 documents evidence for that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the digits are 0, 1 and 0, and the conjunction is false. At n=4 the digits are 1, 0 and 0, and one adjacent equality can hold while the conjunction remains false.",
+      "clause": "no-three-equal-digits",
+      "conclusion": "A constant triple is exactly the conjunction of the first adjacent equality and the second adjacent equality. Negating it excludes a run of length at least three for either digit, which proves the stated bound.",
+      "definitions": "Each b at these three indices is the second leftmost binary digit of the corresponding Fibonacci value, so each entry is either 0 or 1.",
+      "dependencies": "The Lean clause uses the local digit function, Nat.fib and the usual equality, conjunction and negation. The fixed upstream claim unfolds to these same operations.",
+      "hypotheses": "All three arguments of the digit function are in the source domain once 3 ≤ n. No assumption of a prior difference of digits is used.",
+      "nonvacuity": "The formula has a genuine content at every eligible index. In the source example at n=4 the last two digits agree, so the relation tested concerns the whole triple.",
+      "quantifiers": "Each natural n with n ≥ 3 opens one window of indices n, n+1 and n+2. Quantifying over the starting index covers every consecutive triple in A272170.",
+      "scope_and_credit": "The clause preserves the affirmative conjecture in Cicuttin’s first COMMENTS sentence. The separate fixed theorem result supplies a proof of this direction for the full domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28796dca13fe84f2554e6ec9f5c28bf31cbd0e30ecbfcdc4c5336d21e4538c63",
+  "repository": "lean4human/L4H-20261210-100049-BCD1-fibonacci-second-bit-run-length",
+  "reviewer_operation": "site-review-jt6D0lD8bqVrNTSrrD1xDefoxFL6zkReyX8tG-vBUZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target retain each part of the OEIS conjecture. The digit agrees with the sequence description and formula, the Fibonacci convention and offset give exactly the source domain, and exclusion of a constant triple is equivalent to the stated bound on runs of either digit. The source reports a finite test as context for the universal conjecture. The two impressions in the second sentence specify no additional proof obligation, and A271591 concerns a different sequence.",
+  "source_digest": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901",
+  "target_id": "proposition"
+}
