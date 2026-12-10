@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each Fibonacci number $F_n>1$, let $b_n$ be the digit immediately to the right of its leading digit in binary.",
+      "id": "second-binary-digit",
+      "lean_fragment": "def fibonacciSecondBitRunLengthDigit (m : ℕ) : ℕ :=\n  m / 2 ^ (Nat.size m - 2) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci numbers are indexed by $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$. OEIS A272170 starts at $n=3$, where $F_3=2$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "fibonacciSecondBitRunLengthDigit (Nat.fib n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every natural number $n\\ge 3$",
+      "id": "universal-index-bound",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\neg\\bigl(b_n=b_{n+1}\\ \\land\\ b_{n+1}=b_{n+2}\\bigr).\n$$",
+      "id": "no-three-equal-digits",
+      "lean_fragment": "    ¬ (fibonacciSecondBitRunLengthDigit (Nat.fib n) =\n         fibonacciSecondBitRunLengthDigit (Nat.fib (n + 1)) ∧\n       fibonacciSecondBitRunLengthDigit (Nat.fib (n + 1)) =\n         fibonacciSecondBitRunLengthDigit (Nat.fib (n + 2)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72cd32c1dee2908cbd8e792db6658f5358ccdd55",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition defines the digit by integer division and remainder, and expresses the conjecture by excluding simultaneous adjacent equalities in every triple from natural index 3 onward.",
+      "credit": "Andres Cicuttin proposed the conjecture on 21 April 2016 in OEIS A272170. TrureTuring formalized the full affirmative result in D5.S3.Arith.FibonacciSecondBitRunLength.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "OEIS A272170 records the second leftmost binary digit of each Fibonacci number greater than one. Cicuttin asked whether each run of either digit has length at most two.",
+      "statement": "For each Fibonacci number $F_n>1$, let $b_n$ be the digit immediately to the right of its leading digit in binary. Prove that for every natural number $n\\ge 3$, the three consecutive entries $b_n,b_{n+1},b_{n+2}$ are never all equal.\n\n$$\n\\neg\\bigl(b_n=b_{n+1}\\ \\land\\ b_{n+1}=b_{n+2}\\bigr).\n$$",
+      "title": "Cicuttin’s conjecture on runs of the second binary digit of Fibonacci numbers (OEIS A272170)"
+    },
+    "zh": {
+      "contribution": "Lean 用自然数整除和取余定义次高位，并对从下标三开始的每组连续三项排除两个相邻等式同时成立。",
+      "credit": "Andres Cicuttin 于 2016 年 4 月 21 日在 OEIS A272170 提出猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 D5.S3.Arith.FibonacciSecondBitRunLength.result 证明完整命题。",
+      "motivation": "OEIS A272170 记录大于一的斐波那契数在二进制展开中的次高位。Cicuttin 猜测其中任一种数字连续出现的长度至多为二。",
+      "statement": "对每个大于 $1$ 的斐波那契数 $F_n$，设 $b_n$ 为其二进制展开从左数第二位的数字。证明对每个满足 $n\\ge 3$ 的自然数，连续三项 $b_n,b_{n+1},b_{n+2}$ 不会全相等。\n\n$$\n\\neg\\bigl(b_n=b_{n+1}\\ \\land\\ b_{n+1}=b_{n+2}\\bigr).\n$$",
+      "title": "Cicuttin 关于斐波那契数二进制次高位连续重复的猜想（OEIS A272170）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100049-BCD1-fibonacci-second-bit-run-length",
+  "review_scope": {
+    "boundary_cases": "F_0, F_1 and F_2 are 0, 1 and 1, respectively. The first eligible window starts at n=3 and the source example gives its digits as 0, 1 and 0.",
+    "correspondence": {
+      "conclusion": "The conjunction asserts equality of the first and second digits and equality of the second and third digits. Its negation says the triple is never constant, which is equivalent to runs of either digit having length at most two.",
+      "correspondence": "The bilingual text and frozen README all use the same three consecutive indices n, n+1 and n+2. Target.lean takes the corresponding Nat.fib values and negates the same two adjacent equalities.",
+      "definitions": "Nat.fib is the zero-indexed Fibonacci sequence in the linked A000045 definition. For m at least two, dividing by two to the power Nat.size m minus two gives the two leading bits as 2 or 3, and taking the remainder modulo two reads the second bit.",
+      "hypotheses": "The argument n ranges over natural numbers with 3 ≤ n, which gives the exact index set of the Fibonacci numbers exceeding one. Both subsequent indices also satisfy that bound.",
+      "reviewer": "site-review-jt6D0lD8bqVrNTSrrD1xDefoxFL6zkReyX8tG-vBUZQ",
+      "scope": "The conjecture covers all eligible indices in the Fibonacci sequence. The reported check through n=10^5 is historical evidence. The descriptive comments on quasiperiodicity and the spectrum supply no specified mathematical predicates.",
+      "source_statement": "OEIS A272170 COMMENTS, first sentence, conjectures that a run of either binary digit has length at most two. The entry identifies the sequence and its starting index in its title, OFFSET, FORMULA and EXAMPLE."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and Mathlib.Data.Nat.Size. The frozen upstream theorem is referenced by the separate Lean solution and the target uses only Mathlib definitions.",
+    "domains": "The indices, Fibonacci values and computed digit are natural numbers. At each eligible index the digit function takes one of the two binary values 0 or 1.",
+    "nonvacuity": "The index n=3 meets the lower bound, and every larger natural index does as well. Each window then contains three Fibonacci numbers with at least two binary digits.",
+    "preparer": "site-publication-72cd32c1dee2908cbd8e792db6658f5358ccdd55",
+    "reviewer": "site-review-jt6D0lD8bqVrNTSrrD1xDefoxFL6zkReyX8tG-vBUZQ",
+    "source_sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901",
+    "target_digest": "551910828a647f4c8335d4e470ba25b7689d3703b7e9980225322b804420f324"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andres Cicuttin"
+    ],
+    "locator": "A272170, revision 34 (8 December 2025), COMMENTS, first sentence. OFFSET, FORMULA and EXAMPLE specify the digit and its starting index.",
+    "path": "README.md",
+    "prior_credit": "Andres Cicuttin proposed the conjecture in OEIS A272170. TrureTuring supplies a Lean proof for every natural index from 3 onward in D5.S3.Arith.FibonacciSecondBitRunLength.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "72cd32c1dee2908cbd8e792db6658f5358ccdd55",
+    "sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901"
+  },
+  "source_digest": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901",
+  "sources": {
+    "README.md": {
+      "sha256": "2bbf4fd4b3084db565ecd0f161a29807eaae53168912880f576f62ac8c4f9901"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Nat.Size\n\n/-- The second digit from the left in the binary expansion of a natural number at least two. -/\ndef fibonacciSecondBitRunLengthDigit (m : ℕ) : ℕ :=\n  m / 2 ^ (Nat.size m - 2) % 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    ¬ (fibonacciSecondBitRunLengthDigit (Nat.fib n) =\n         fibonacciSecondBitRunLengthDigit (Nat.fib (n + 1)) ∧\n       fibonacciSecondBitRunLengthDigit (Nat.fib (n + 1)) =\n         fibonacciSecondBitRunLengthDigit (Nat.fib (n + 2)))\n",
+    "state": "preparing",
+    "target_digest": "551910828a647f4c8335d4e470ba25b7689d3703b7e9980225322b804420f324"
+  },
+  "target_id": "proposition"
+}
